@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(255, 244, 122);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .container {
+        background-color: white;
+        padding: 40px;
+        width: 500px;
+        height: 650px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        box-shadow: 10px 14px 10px rgba(113, 104, 0, 0.301);
+      }
+      ul {
+        display: flex;
+        flex-direction: row;
+        gap: 150px;
+      }
+      img {
+        width: 240px;
+        border-radius: 12px;
+      }
+      header {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        padding-bottom: 20px;
+      }
+      header input {
+        border: none;
+        width: 420px;
+        border-bottom: 1px solid gray;
+        padding-bottom: 10px;
+      }
+      header button {
+        background-color: rgb(255, 244, 122);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+      }
+      .main-1 {
+        background-color: rgb(255, 170, 66);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        width: 320px;
+        padding: 10px 0px;
+        border-radius: 12px;
+        position: absolute;
+        margin-top: 0px;
+      }
+      .main-1 p,
+      .main-1 h1 {
+        margin: 0;
+      }
+      .recipe {
+        background-color: rgb(255, 244, 122);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        transform: translateX(330px);
+        margin-bottom: 10px;
+      }
+      .hiddenpage {
+        background-color: rgb(255, 255, 255);
+        position: absolute;
+        width: 500px;
+        height: 690px;
+        padding: 50px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .hiddenpage p {
+        font-size: 15px;
+        color: rgb(71, 56, 0);
+      }
+      .hidden {
+        display: none;
+      }
+      .back {
+        cursor: pointer;
+        color: red;
+      }
+      .back:hover {
+        color: black;
+      }
+      .search:hover {
+        transform: scale(1.05);
+        background-color: rgb(255, 195, 122);
+        filter: drop-shadow(0px 0px 7px rgba(255, 157, 0, 0.68));
+      }
+      .search {
+        transition: 0.3s;
+      }
+      .recipe:hover {
+        background-color: rgb(255, 195, 122);
+        filter: drop-shadow(0px 0px 7px rgba(255, 157, 0, 0.68));
+      }
+      .recipe {
+        transition: 0.3s;
+      }
+      @media screen and (max-width: 600px) {
+        .container {
+          width: 400px;
+        }
+        header input {
+          width: 300px;
+        }
+        .recipe {
+          transform: translateX(270px);
+        }
+      }
+      @media screen and (max-width: 400px) {
+        .container {
+          width: 200px;
+          height: 700px;
+        }
+        header input {
+          width: 100px;
+        }
+        .recipe {
+          transform: translateX(100px);
+        }
+        .main-1 {
+          width: 260px;
+          transform: translateY(-40px);
+        }
+        ul {
+          gap: 80px;
+          transform: translateX(-20px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <input type="text" placeholder="Type here..." />
+        <button class="search"><b>Search</b></button>
+      </header>
+      <img
+        src="https://www.themealdb.com/images/media/meals/pb6mj11763788331.jpg"
+        class="image"
+        alt=""
+      />
+      <div class="main-1">
+        <h1 class="name">Name</h1>
+        <p class="nation">Russian</p>
+        <p class="category">cateory</p>
+      </div>
+      <div style="margin-top: 150px">
+        <div class="ingr">
+          <ul>
+            <div>
+              <li class="r1"></li>
+              <li class="r2"></li>
+              <li class="r3"></li>
+              <li class="r4"></li>
+              <li class="r5"></li>
+              <li class="r6"></li>
+            </div>
+            <div>
+              <li class="r7">escfefe</li>
+              <li class="r8"></li>
+              <li class="r9"></li>
+              <li class="r10"></li>
+              <li class="r11"></li>
+              <li class="r12"></li>
+              <li class="r13"></li>
+              <li class="r14"></li>
+              <li class="r15"></li>
+            </div>
+          </ul>
+        </div>
+        <button class="recipe"><b>View Recipe</b></button>
+      </div>
+      <div class="hiddenpage hidden">
+        <h1>Instructions</h1>
+        <p class="recipe-text">
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aliquam
+          inventore illum sequi aspernatur sit, impedit, incidunt cupiditate
+          voluptate facilis iure iusto natus magni omnis veniam dolores.
+          Voluptatem quia facilis, numquam atque deserunt delectus sunt labore
+          aliquam voluptatum alias nemo sed.
+        </p>
+        <span class="back">Back</span>
+      </div>
+    </div>
+    <script>
+      const btn = document.querySelector(".search");
+      const recipe = document.querySelector(".recipe");
+
+      async function addMeal() {
+        const input = document.querySelector("input");
+        const inputt = input.value;
+        const URL = `https://www.themealdb.com/api/json/v1/1/search.php?s=${inputt}`;
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        console.log(data);
+        const name = document.querySelector(".name");
+        const nation = document.querySelector(".nation");
+        const r1 = document.querySelector(".r1");
+        const r2 = document.querySelector(".r2");
+        const r3 = document.querySelector(".r3");
+        const r4 = document.querySelector(".r4");
+        const r5 = document.querySelector(".r5");
+        const r6 = document.querySelector(".r6");
+        const r7 = document.querySelector(".r7");
+        const r8 = document.querySelector(".r8");
+        const r9 = document.querySelector(".r9");
+        const r10 = document.querySelector(".r10");
+        const r11 = document.querySelector(".r11");
+        const r12 = document.querySelector(".r12");
+        const r13 = document.querySelector(".r13");
+        const r14 = document.querySelector(".r14");
+        const r15 = document.querySelector(".r15");
+
+        const img = document.querySelector("img");
+        const category = document.querySelector(".category");
+
+        const hiddenpage = document.querySelector(".hiddenpage");
+        name.textContent = data.meals[0].strMeal;
+        nation.textContent = `Nation: ${data.meals[0].strArea}`;
+        category.textContent = `Category: ${data.meals[0].strCategory} `;
+        r1.textContent = `${data.meals[0].strIngredient1}: ${
+          data.meals[0].strMeasure1
+        }`;
+        r2.textContent = `${data.meals[0].strIngredient2}: ${data.meals[0].strMeasure2}`;
+        r3.textContent = `${data.meals[0].strIngredient3}: ${data.meals[0].strMeasure3}`;
+        r4.textContent = `${data.meals[0].strIngredient4}: ${data.meals[0].strMeasure4}`;
+        r5.textContent = `${data.meals[0].strIngredient5}: ${data.meals[0].strMeasure5}`;
+        r6.textContent = `${data.meals[0].strIngredient6}: ${data.meals[0].strMeasure6}`;
+        r7.textContent = `${data.meals[0].strIngredient7}: ${data.meals[0].strMeasure7}`;
+        r8.textContent = data.meals[0].strIngredient8;
+        r9.textContent = data.meals[0].strIngredient9;
+        r10.textContent = data.meals[0].strIngredient10;
+        r11.textContent = data.meals[0].strIngredient11;
+        r12.textContent = data.meals[0].strIngredient12;
+        r13.textContent = data.meals[0].strIngredient13;
+        r14.textContent = data.meals[0].strIngredient14;
+        r15.textContent = data.meals[0].strIngredient15;
+
+        img.setAttribute("src", data.meals[0].strMealThumb);
+        recipe.addEventListener("click", function () {
+          hiddenpage.classList.remove("hidden");
+          const back = document.querySelector(".back");
+          const recipeText = document.querySelector(".recipe-text");
+          recipeText.textContent = data.meals[0].strInstructions;
+
+          back.addEventListener("click", function () {
+            hiddenpage.classList.add("hidden");
+          });
+        });
+      }
+      addMeal();
+      btn.addEventListener("click", addMeal);
+    </script>
+  </body>
+</html>
